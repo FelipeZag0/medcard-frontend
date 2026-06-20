@@ -7,8 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "vitest",
-    "lint": "eslint src"
+    "test": "vitest --run --passWithNoTests",
+    "lint": "eslint src --no-error-on-unmatched-pattern"
   },
   "repository": {
     "type": "git",
@@ -16,6 +16,16 @@
   },
   "author": "Felipe Zago",
   "license": "ISC",
-  "dependencies": {},
-  "devDependencies": {}
+  "dependencies": {
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@vitejs/plugin-react": "^6.0.2",
+    "eslint": "^10.5.0",
+    "globals": "^17.6.0",
+    "vite": "^8.0.16",
+    "vitest": "^4.1.9"
+  }
 }
