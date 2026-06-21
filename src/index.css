@@ -1,36 +1,98 @@
+/* ============================================================
+   MedCard — Design Tokens & Estilos Globais
+   Todas as cores, raios, sombras e espaçamentos vêm daqui.
+   ============================================================ */
+
+:root {
+  /* Cor primária — verde-saúde / teal sereno */
+  --clr-primary:        #0E9F8E;
+  --clr-primary-dark:   #0B8273;
+  --clr-primary-soft:   #E6F6F3;
+
+  /* Acento secundário — azul-clínico calmo */
+  --clr-accent:         #2F7FE0;
+  --clr-accent-soft:    #EAF2FD;
+
+  /* Destrutivo / erro — vermelho reservado */
+  --clr-danger:         #E5484D;
+  --clr-danger-dark:    #C5383C;
+  --clr-danger-soft:    #FDECEC;
+
+  /* Sucesso */
+  --clr-success:        #1AA37A;
+  --clr-success-soft:   #E7F6F0;
+
+  /* Neutros — base clara e clínica */
+  --clr-bg:             #F6F8F9;
+  --clr-surface:        #FFFFFF;
+  --clr-surface-2:      #FBFCFC;
+  --clr-text:           #15272E;
+  --clr-muted:          #5B6B73;
+  --clr-faint:          #8A979E;
+  --clr-border:         #E6ECEF;
+  --clr-border-strong:  #D4DDE1;
+
+  /* Sidebar — fundo mais escuro que a página */
+  --clr-sidebar:        #0E2A2C;
+  --clr-sidebar-2:      #123537;
+  --clr-sidebar-text:   #CFE3E0;
+  --clr-sidebar-muted:  #7FA39E;
+
+  /* Raios de borda — cantos suaves */
+  --radius-sm:  8px;
+  --radius:     14px;
+  --radius-lg:  20px;
+  --radius-pill: 999px;
+
+  /* Sombras sutis */
+  --shadow-sm: 0 1px 2px rgb(15 39 46 / 0.05);
+  --shadow:    0 4px 16px -4px rgb(15 39 46 / 0.10), 0 2px 6px -2px rgb(15 39 46 / 0.06);
+  --shadow-lg: 0 18px 40px -12px rgb(15 39 46 / 0.18);
+
+  /* Tipografia */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+               'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* Transições */
+  --t-fast: 0.15s ease;
+  --t:      0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-:root {
-  --clr-primary:      #2563eb;
-  --clr-primary-dark: #1d4ed8;
-  --clr-text:         #1e293b;
-  --clr-muted:        #64748b;
-  --clr-border:       #e2e8f0;
-  --clr-error:        #dc2626;
-  --clr-success:      #16a34a;
-  --clr-surface:      #ffffff;
-  --clr-bg:           #f1f5f9;
-  --radius-sm:        6px;
-  --radius:           10px;
-  --shadow:           0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-}
+html { -webkit-text-size-adjust: 100%; }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: var(--font-sans);
   background: var(--clr-bg);
   color: var(--clr-text);
-  line-height: 1.5;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 16px;
 }
 
 a {
   color: var(--clr-primary);
   text-decoration: none;
+  transition: color var(--t-fast);
+}
+a:hover { color: var(--clr-primary-dark); }
+
+button { font-family: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--clr-primary);
+  outline-offset: 2px;
 }
 
-a:hover {
-  text-decoration: underline;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

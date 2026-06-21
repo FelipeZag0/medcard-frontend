@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import api from '@/services/api';
 import Layout from '@/components/Layout';
+import PasswordInput from '@/components/PasswordInput';
+import Spinner from '@/components/Spinner';
 import styles from './SenhaPublica.module.css';
 
 export default function SenhaPublica() {
@@ -51,36 +53,40 @@ export default function SenhaPublica() {
         Defina a senha que será usada por quem acessar seu QR Code para visualizar seu perfil.
       </p>
 
-      {success && <p className={styles.success}>Senha alterada com sucesso!</p>}
+      {success && <p className="ui-alert ui-alert--success" style={{ marginBottom: '1rem' }}>Senha alterada com sucesso!</p>}
 
       <form onSubmit={handleSubmit} className={styles.form} noValidate>
-        {serverError && <p className={styles.error} role="alert">{serverError}</p>}
+        {serverError && <p className="ui-alert ui-alert--error" role="alert">{serverError}</p>}
 
-        <label className={styles.label} htmlFor="public_password">Nova senha</label>
-        <input
-          id="public_password" name="public_password" type="password"
-          value={form.public_password} onChange={handleChange}
-          className={styles.input}
-          aria-invalid={!!fieldErrors.public_password}
-          required minLength={4}
-        />
-        {fieldErrors.public_password
-          ? <span className={styles.fieldError}>{fieldErrors.public_password}</span>
-          : <span className={styles.hint}>Mínimo 4 caracteres.</span>
-        }
+        <div className="ui-field">
+          <label className="ui-label" htmlFor="public_password">Nova senha</label>
+          <PasswordInput
+            id="public_password" name="public_password"
+            placeholder="Mínimo 4 caracteres"
+            value={form.public_password} onChange={handleChange}
+            aria-invalid={!!fieldErrors.public_password}
+            required minLength={4}
+          />
+          {fieldErrors.public_password
+            ? <span className="ui-field-error">{fieldErrors.public_password}</span>
+            : <span className="ui-hint">Diferente da sua senha de login.</span>
+          }
+        </div>
 
-        <label className={styles.label} htmlFor="confirm">Confirmar nova senha</label>
-        <input
-          id="confirm" name="confirm" type="password"
-          value={form.confirm} onChange={handleChange}
-          className={styles.input}
-          aria-invalid={!!fieldErrors.confirm}
-          required
-        />
-        {fieldErrors.confirm && <span className={styles.fieldError}>{fieldErrors.confirm}</span>}
+        <div className="ui-field">
+          <label className="ui-label" htmlFor="confirm">Confirmar nova senha</label>
+          <PasswordInput
+            id="confirm" name="confirm"
+            placeholder="Repita a nova senha"
+            value={form.confirm} onChange={handleChange}
+            aria-invalid={!!fieldErrors.confirm}
+            required
+          />
+          {fieldErrors.confirm && <span className="ui-field-error">{fieldErrors.confirm}</span>}
+        </div>
 
-        <button type="submit" className={styles.btnPrimary} disabled={submitting}>
-          {submitting ? 'Salvando…' : 'Alterar senha'}
+        <button type="submit" className="ui-btn ui-btn--primary" disabled={submitting}>
+          {submitting ? <Spinner label="Salvando…" /> : 'Alterar senha'}
         </button>
       </form>
     </Layout>

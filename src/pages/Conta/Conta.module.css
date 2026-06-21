@@ -1,82 +1,61 @@
 .heading {
-  font-size: 1.375rem;
-  font-weight: 700;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   margin-bottom: 1.5rem;
 }
 
 .section {
-  background: var(--clr-surface);
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius);
-  padding: 1.25rem;
-  margin-bottom: 1rem;
+  padding: 1.5rem;
+  margin-bottom: 1.1rem;
 }
 
+.danger { border-color: #F1D3D4; }
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--clr-primary-soft);
+  color: var(--clr-primary-dark);
+  font-weight: 700;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.name { font-size: 1.1rem; font-weight: 700; }
+.email { font-size: 0.92rem; color: var(--clr-muted); }
+
 .sectionTitle {
-  font-size: 0.9375rem;
-  font-weight: 600;
+  font-size: 1.02rem;
+  font-weight: 700;
   margin-bottom: 0.25rem;
 }
 
 .sectionDesc {
-  font-size: 0.875rem;
+  font-size: 0.92rem;
   color: var(--clr-muted);
-  margin-bottom: 1rem;
-}
-
-.userInfo {
-  font-size: 0.9375rem;
-  color: var(--clr-muted);
-  margin-bottom: 1rem;
-}
-
-.userInfo strong {
-  color: var(--clr-text);
-}
-
-.btnSecondary,
-.btnDanger {
-  padding: 0.5rem 1rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-
-.btnSecondary {
-  background: transparent;
-  color: var(--clr-text);
-  border: 1px solid var(--clr-border);
-}
-
-.btnSecondary:hover {
-  background: var(--clr-bg);
-}
-
-.btnDanger {
-  background: transparent;
-  color: var(--clr-error);
-  border: 1px solid var(--clr-error);
-}
-
-.btnDanger:hover:not(:disabled) {
-  background: #fef2f2;
-}
-
-.btnDanger:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+  margin-bottom: 1.1rem;
+  line-height: 1.5;
 }
 
 .confirmBox {
-  background: #fef2f2;
-  border: 1px solid #fecaca;
+  background: var(--clr-danger-soft);
+  border: 1px solid #F1D3D4;
   border-radius: var(--radius-sm);
   padding: 0.875rem 1rem;
-  margin-bottom: 0.75rem;
-  font-size: 0.875rem;
-  color: #991b1b;
+  margin-bottom: 0.85rem;
+  font-size: 0.9rem;
+  color: var(--clr-danger-dark);
 }
 
 .confirmActions {
@@ -86,19 +65,6 @@
 }
 
 @media (max-width: 480px) {
-  .confirmActions {
-    flex-direction: column;
-  }
-
-  .btnSecondary,
-  .btnDanger {
-    width: 100%;
-    text-align: center;
-  }
-}
-
-.error {
-  font-size: 0.875rem;
-  color: var(--clr-error);
-  margin-top: 0.5rem;
+  .confirmActions { flex-direction: column; }
+  .confirmActions :global(.ui-btn) { width: 100%; }
 }

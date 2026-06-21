@@ -1,0 +1,133 @@
+/* ============================================================
+   MedCard — Classes de UI reutilizáveis (baseadas nos tokens)
+   Botões, campos, alertas e cartões consistentes em todo o app.
+   ============================================================ */
+
+/* ---------- Botões ---------- */
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.4rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 0.98rem;
+  font-weight: 600;
+  font-family: inherit;
+  line-height: 1.1;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background var(--t-fast), border-color var(--t-fast),
+              color var(--t-fast), transform var(--t-fast), box-shadow var(--t-fast);
+}
+.ui-btn:active { transform: translateY(1px); }
+.ui-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.ui-btn--block { width: 100%; }
+.ui-btn--lg { padding: 0.9rem 1.8rem; font-size: 1.05rem; }
+
+.ui-btn--primary {
+  background: var(--clr-primary);
+  color: #fff;
+  box-shadow: 0 2px 8px -2px rgb(14 159 142 / 0.5);
+}
+.ui-btn--primary:hover:not(:disabled) { background: var(--clr-primary-dark); color: #fff; }
+
+.ui-btn--secondary {
+  background: var(--clr-surface);
+  color: var(--clr-primary);
+  border-color: var(--clr-border-strong);
+}
+.ui-btn--secondary:hover:not(:disabled) {
+  border-color: var(--clr-primary);
+  background: var(--clr-primary-soft);
+}
+
+.ui-btn--ghost {
+  background: transparent;
+  color: var(--clr-muted);
+}
+.ui-btn--ghost:hover:not(:disabled) { background: var(--clr-bg); color: var(--clr-text); }
+
+.ui-btn--danger {
+  background: transparent;
+  color: var(--clr-danger);
+  border-color: var(--clr-danger);
+}
+.ui-btn--danger:hover:not(:disabled) { background: var(--clr-danger-soft); }
+.ui-btn--danger-solid {
+  background: var(--clr-danger);
+  color: #fff;
+}
+.ui-btn--danger-solid:hover:not(:disabled) { background: var(--clr-danger-dark); color: #fff; }
+
+/* ---------- Campos ---------- */
+.ui-field { display: flex; flex-direction: column; gap: 0.3rem; }
+
+.ui-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--clr-text);
+}
+
+.ui-input,
+.ui-select,
+.ui-textarea {
+  width: 100%;
+  border: 1.5px solid var(--clr-border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.85rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--clr-text);
+  background: var(--clr-surface);
+  outline: none;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.ui-input::placeholder,
+.ui-textarea::placeholder { color: var(--clr-faint); }
+
+.ui-input:focus,
+.ui-select:focus,
+.ui-textarea:focus {
+  border-color: var(--clr-primary);
+  box-shadow: 0 0 0 3px var(--clr-primary-soft);
+}
+.ui-input[aria-invalid='true'] { border-color: var(--clr-danger); }
+
+.ui-textarea { resize: vertical; min-height: 88px; }
+.ui-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235B6B73' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.85rem center; padding-right: 2.25rem; }
+
+.ui-hint { font-size: 0.78rem; color: var(--clr-muted); }
+.ui-field-error { font-size: 0.78rem; color: var(--clr-danger); font-weight: 500; }
+
+/* ---------- Alertas ---------- */
+.ui-alert {
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 1rem;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+}
+.ui-alert--error {
+  background: var(--clr-danger-soft);
+  color: var(--clr-danger-dark);
+  border-color: #F6C9CB;
+}
+.ui-alert--success {
+  background: var(--clr-success-soft);
+  color: var(--clr-success);
+  border-color: #BDE7D6;
+}
+.ui-alert--info {
+  background: var(--clr-accent-soft);
+  color: var(--clr-accent);
+  border-color: #CFE2FA;
+}
+
+/* ---------- Cartão ---------- */
+.ui-card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
