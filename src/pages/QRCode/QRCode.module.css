@@ -1,0 +1,91 @@
+.heading {
+  font-size: 1.375rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 360px;
+}
+
+.qrImage {
+  width: 220px;
+  height: 220px;
+  display: block;
+}
+
+.url {
+  font-size: 0.8125rem;
+  color: var(--clr-muted);
+  word-break: break-all;
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btnPrimary,
+.btnSecondary {
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background 0.15s;
+}
+
+.btnPrimary {
+  background: var(--clr-primary);
+  color: #fff;
+}
+
+.btnPrimary:hover {
+  background: var(--clr-primary-dark);
+}
+
+.btnSecondary {
+  background: transparent;
+  color: var(--clr-text);
+  border: 1px solid var(--clr-border);
+}
+
+.btnSecondary:hover {
+  background: var(--clr-bg);
+}
+
+.notice {
+  color: var(--clr-muted);
+  font-size: 0.9375rem;
+}
+
+.noticeLink {
+  color: var(--clr-primary);
+  font-weight: 500;
+}
+
+.error {
+  color: var(--clr-error);
+  font-size: 0.875rem;
+}
+
+@media print {
+  .heading,
+  .actions { display: none; }
+  .card {
+    border: none;
+    padding: 0;
+  }
+}
