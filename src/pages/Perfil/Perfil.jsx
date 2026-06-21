@@ -146,7 +146,7 @@ export default function Perfil() {
       .then(({ data }) => { setProfile(data); setMode('view'); })
       .catch(err => {
         if (err.response?.status === 404) setMode('create');
-        else setError(err.response?.data?.error || 'Erro ao carregar perfil.');
+        else { setError(err.response?.data?.error || 'Erro ao carregar perfil.'); setMode('error'); }
       });
   }, []);
 
@@ -194,10 +194,10 @@ export default function Perfil() {
   }
 
   if (mode === 'loading') return <Layout><p>Carregando…</p></Layout>;
+  if (mode === 'error')  return <Layout><p className={styles.error}>{error}</p></Layout>;
 
   return (
     <Layout>
-      {error && mode === 'loading' && <p className={styles.error}>{error}</p>}
       {mode === 'view' && (
         <ProfileView profile={profile} onEdit={startEdit} />
       )}
