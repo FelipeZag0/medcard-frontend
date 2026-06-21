@@ -92,3 +92,9 @@
   font-size: 0.875rem;
   margin-bottom: 0.5rem;
 }
+
+@media (max-width: 480px) {
+  .form {
+    max-width: 100%;
+  }
+}
