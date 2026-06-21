@@ -1,6 +1,9 @@
 import { useState } from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
+import AuthShell from '@/components/AuthShell';
+import PasswordInput from '@/components/PasswordInput';
+import Spinner from '@/components/Spinner';
 import styles from './Login.module.css';
 
 export default function Login() {
@@ -33,50 +36,45 @@ export default function Login() {
   }
 
   return (
-    <div className={styles.page}>
-      <div className={styles.card}>
-        <h1 className={styles.title}>Entrar</h1>
+    <AuthShell>
+      <h1 className={styles.title}>Entrar</h1>
+      <p className={styles.subtitle}>Acesse sua conta MedCard.</p>
 
-        {registered && (
-          <p className={styles.success}>Conta criada com sucesso! Faça login.</p>
-        )}
+      {registered && (
+        <p className="ui-alert ui-alert--success">Conta criada com sucesso! Faça login.</p>
+      )}
 
-        <form onSubmit={handleSubmit} className={styles.form} noValidate>
-          {error && <p className={styles.error} role="alert">{error}</p>}
+      <form onSubmit={handleSubmit} className={styles.form} noValidate>
+        {error && <p className="ui-alert ui-alert--error" role="alert">{error}</p>}
 
-          <label className={styles.label} htmlFor="email">E-mail</label>
+        <div className="ui-field">
+          <label className="ui-label" htmlFor="email">E-mail</label>
           <input
-            id="email"
-            name="email"
-            type="email"
-            value={form.email}
-            onChange={handleChange}
-            className={styles.input}
-            required
-            autoComplete="email"
+            id="email" name="email" type="email" autoFocus
+            placeholder="seu@email.com"
+            value={form.email} onChange={handleChange}
+            className="ui-input" required autoComplete="email"
           />
+        </div>
 
-          <label className={styles.label} htmlFor="password">Senha</label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            value={form.password}
-            onChange={handleChange}
-            className={styles.input}
-            required
-            autoComplete="current-password"
+        <div className="ui-field">
+          <label className="ui-label" htmlFor="password">Senha</label>
+          <PasswordInput
+            id="password" name="password"
+            placeholder="Digite sua senha"
+            value={form.password} onChange={handleChange}
+            required autoComplete="current-password"
           />
+        </div>
 
-          <button type="submit" className={styles.btnPrimary} disabled={submitting}>
-            {submitting ? 'Entrando…' : 'Entrar'}
-          </button>
-        </form>
+        <button type="submit" className="ui-btn ui-btn--primary ui-btn--block" disabled={submitting}>
+          {submitting ? <Spinner label="Entrando…" /> : 'Entrar'}
+        </button>
+      </form>
 
-        <p className={styles.footer}>
-          Não tem conta? <Link to="/cadastro">Criar conta</Link>
-        </p>
-      </div>
-    </div>
+      <p className={styles.footer}>
+        Não tem conta? <Link to="/cadastro">Criar conta</Link>
+      </p>
+    </AuthShell>
   );
 }

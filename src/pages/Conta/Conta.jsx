@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import api from '@/services/api';
 import Layout from '@/components/Layout';
+import Spinner from '@/components/Spinner';
 import styles from './Conta.module.css';
 
 export default function Conta() {
@@ -30,33 +31,37 @@ export default function Conta() {
     }
   }
 
+  const initials = `${user?.name?.[0] || ''}${user?.surname?.[0] || ''}`.toUpperCase();
+
   return (
     <Layout>
       <h1 className={styles.heading}>Conta</h1>
 
-      <div className={styles.section}>
-        <p className={styles.sectionTitle}>Dados da conta</p>
-        <p className={styles.userInfo}>
-          <strong>{user?.name} {user?.surname}</strong><br />
-          {user?.email}
-        </p>
+      <div className={`${styles.section} ui-card`}>
+        <div className={styles.identity}>
+          <span className={styles.avatar}>{initials}</span>
+          <div>
+            <p className={styles.name}>{user?.name} {user?.surname}</p>
+            <p className={styles.email}>{user?.email}</p>
+          </div>
+        </div>
       </div>
 
-      <div className={styles.section}>
+      <div className={`${styles.section} ui-card`}>
         <p className={styles.sectionTitle}>Sessão</p>
         <p className={styles.sectionDesc}>Encerra sua sessão neste dispositivo.</p>
-        <button className={styles.btnSecondary} onClick={handleLogout}>
+        <button className="ui-btn ui-btn--secondary" onClick={handleLogout}>
           Sair da conta
         </button>
       </div>
 
-      <div className={styles.section}>
+      <div className={`${styles.section} ${styles.danger} ui-card`}>
         <p className={styles.sectionTitle}>Excluir conta</p>
         <p className={styles.sectionDesc}>
           Remove permanentemente sua conta e todas as informações clínicas. Essa ação não pode ser desfeita.
         </p>
         {!confirming ? (
-          <button className={styles.btnDanger} onClick={() => setConfirming(true)}>
+          <button className="ui-btn ui-btn--danger" onClick={() => setConfirming(true)}>
             Excluir conta
           </button>
         ) : (
@@ -66,21 +71,21 @@ export default function Conta() {
             </p>
             <div className={styles.confirmActions}>
               <button
-                className={styles.btnDanger}
+                className="ui-btn ui-btn--danger-solid"
                 onClick={handleDelete}
                 disabled={deleting}
               >
-                {deleting ? 'Excluindo…' : 'Confirmar exclusão'}
+                {deleting ? <Spinner label="Excluindo…" /> : 'Confirmar exclusão'}
               </button>
               <button
-                className={styles.btnSecondary}
+                className="ui-btn ui-btn--ghost"
                 onClick={() => { setConfirming(false); setDeleteError(''); }}
                 disabled={deleting}
               >
                 Cancelar
               </button>
             </div>
-            {deleteError && <p className={styles.error}>{deleteError}</p>}
+            {deleteError && <p className="ui-alert ui-alert--error" style={{ marginTop: '0.75rem' }}>{deleteError}</p>}
           </>
         )}
       </div>
