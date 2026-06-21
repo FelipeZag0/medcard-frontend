@@ -85,3 +85,19 @@
   background: #eff6ff;
   text-decoration: none;
 }
+
+@media (max-width: 480px) {
+  .header {
+    padding: 1rem;
+  }
+
+  .title {
+    font-size: 1.75rem;
+  }
+
+  .btnPrimary,
+  .btnSecondary {
+    width: 100%;
+    text-align: center;
+  }
+}
