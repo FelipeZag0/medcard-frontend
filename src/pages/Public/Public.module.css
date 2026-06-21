@@ -129,3 +129,14 @@
   margin-top: 0.125rem;
   white-space: pre-wrap;
 }
+
+@media (max-width: 480px) {
+  .card {
+    padding: 1.5rem;
+  }
+
+  .title,
+  .profileName {
+    font-size: 1.25rem;
+  }
+}

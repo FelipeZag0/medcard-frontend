@@ -81,6 +81,13 @@
   font-size: 0.875rem;
 }
 
+@media (max-width: 480px) {
+  .card {
+    max-width: 100%;
+    padding: 1.5rem;
+  }
+}
+
 @media print {
   .heading,
   .actions { display: none; }
