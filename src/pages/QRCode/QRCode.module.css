@@ -83,7 +83,16 @@
 }
 
 @media print {
-  .heading, .sub, .actions, .linkRow { display: none; }
-  .card { border: none; box-shadow: none; padding: 0; max-width: none; }
-  .qrFrame { border: none; box-shadow: none; }
+  .heading, .sub, .actions, .copyBtn { display: none; }
+  .card {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    max-width: none;
+    align-items: center;
+  }
+  .qrFrame { border: none; box-shadow: none; padding: 0; }
+  /* mantém o link visível na impressão (QR + link), sem a moldura do input */
+  .linkRow { border: none; background: none; padding: 0.5rem 0; justify-content: center; }
+  .url { text-align: center; font-size: 0.9rem; }
 }

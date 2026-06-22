@@ -127,3 +127,16 @@
   .backdropShow { opacity: 1; pointer-events: auto; }
   .main { padding: 1.5rem 1.15rem; }
 }
+
+/* Impressão: remove o chrome (sidebar/topbar/footer) e o deslocamento do conteúdo,
+   senão a sidebar fixa empurra o conteúdo para fora da área imprimível */
+@media print {
+  .sidebar,
+  .backdrop,
+  .topbar { display: none !important; }
+
+  .content,
+  .shellOpen .content { margin-left: 0 !important; }
+
+  .main { max-width: none; margin: 0; padding: 0; }
+}
