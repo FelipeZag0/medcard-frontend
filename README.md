@@ -1,6 +1,35 @@
-# medcard-frontend
+# MedCard — Frontend
 
-Interface web do MedCard — aplicação para compartilhamento seguro de informações clínicas via QR Code.
+Interface web do MedCard, um cartão de saúde digital. O usuário cadastra suas informações clínicas de emergência (tipo sanguíneo, alergias, medicamentos, contato de emergência) e gera um **QR Code protegido por senha**. Em uma emergência, quem socorre escaneia o código e acessa o essencial pelo celular.
+
+API: [medcard-backend](https://github.com/FelipeZag0/medcard-backend)
+
+## Telas
+
+| Página inicial | Painel |
+|---|---|
+| ![Página inicial](docs/screenshots/landing.png) | ![Painel do usuário](docs/screenshots/dashboard.png) |
+| **Perfil clínico** | **QR Code** |
+| ![Perfil clínico](docs/screenshots/perfil.png) | ![Geração do QR Code](docs/screenshots/qrcode.png) |
+
+Acesso público pelo celular, depois de escanear o QR Code:
+
+<p>
+  <img src="docs/screenshots/publico-senha.png" alt="Tela de senha do perfil público" width="260">
+  &nbsp;
+  <img src="docs/screenshots/publico-ficha.png" alt="Ficha clínica pública" width="260">
+</p>
+
+<sub>Dados fictícios gerados pelo seed do backend.</sub>
+
+## Funcionalidades
+
+- Cadastro e login com JWT (token guardado no cliente e enviado por interceptor do Axios)
+- Rotas protegidas (`/dashboard`, `/perfil`, `/qrcode`, `/senha-publica`, `/conta`)
+- Edição do perfil clínico
+- Geração do QR Code com opções de copiar link, baixar PNG e imprimir
+- Página pública `/p/:slug` com senha de acesso, pensada para celular
+- Troca da senha pública e gerenciamento da conta
 
 ## Pré-requisitos
 
@@ -46,7 +75,7 @@ Os artefatos ficam em `dist/` e podem ser servidos por qualquer servidor estáti
 
 ## Stack
 
-- React 18 + Vite
+- React 19 + Vite
 - React Router v7
 - Axios (cliente HTTP com interceptor JWT)
 - CSS Modules
