@@ -2,7 +2,7 @@
 
 Interface web do MedCard, um cartão de saúde digital. O usuário cadastra suas informações clínicas de emergência (tipo sanguíneo, alergias, medicamentos, contato de emergência) e gera um **QR Code protegido por senha**. Em uma emergência, quem socorre escaneia o código e acessa o essencial pelo celular.
 
-API: [medcard-backend](https://github.com/FelipeZag0/medcard-backend)
+🔗 **Demo:** [medcard-frontend.vercel.app](https://medcard-frontend.vercel.app) · API: [medcard-backend](https://github.com/FelipeZag0/medcard-backend)
 
 ## Telas
 
